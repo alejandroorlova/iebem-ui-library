@@ -1,0 +1,74 @@
+/**
+ * IEBEM UI Components Design Tokens
+ * CSS Custom Properties for consistent theming
+ */
+
+:root {
+  // Color Palette - Primary
+  --iui-color-primary-50: #f0f9ff;
+  --iui-color-primary-100: #e0f2fe;
+  --iui-color-primary-200: #bae6fd;
+  --iui-color-primary-300: #7dd3fc;
+  --iui-color-primary-400: #38bdf8;
+  --iui-color-primary-500: #0ea5e9;
+  --iui-color-primary-600: #0284c7;
+  --iui-color-primary-700: #0369a1;
+  --iui-color-primary-800: #075985;
+  --iui-color-primary-900: #0c4a6e;
+
+  // Color Palette - Gray
+  --iui-color-gray-50: #f8fafc;
+  --iui-color-gray-100: #f1f5f9;
+  --iui-color-gray-200: #e2e8f0;
+  --iui-color-gray-300: #cbd5e1;
+  --iui-color-gray-400: #94a3b8;
+  --iui-color-gray-500: #64748b;
+  --iui-color-gray-600: #475569;
+  --iui-color-gray-700: #334155;
+  --iui-color-gray-800: #1e293b;
+  --iui-color-gray-900: #0f172a;
+
+  // Semantic Colors
+  --iui-color-success: #10b981;
+  --iui-color-warning: #f59e0b;
+  --iui-color-error: #ef4444;
+  --iui-color-info: #3b82f6;
+
+  // Component Sizes
+  --iui-size-sm: 0.875rem;
+  --iui-size-md: 1rem;
+  --iui-size-lg: 1.125rem;
+
+  // Spacing Scale
+  --iui-spacing-xs: 0.25rem;
+  --iui-spacing-sm: 0.5rem;
+  --iui-spacing-md: 0.75rem;
+  --iui-spacing-lg: 1rem;
+  --iui-spacing-xl: 1.5rem;
+  --iui-spacing-2xl: 2rem;
+
+  // Border Radius
+  --iui-radius-sm: 0.375rem;
+  --iui-radius-md: 0.5rem;
+  --iui-radius-lg: 0.75rem;
+  --iui-radius-xl: 1rem;
+
+  // Shadows
+  --iui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --iui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --iui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  // Typography
+  --iui-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --iui-font-size-xs: 0.75rem;
+  --iui-font-size-sm: 0.875rem;
+  --iui-font-size-md: 1rem;
+  --iui-font-size-lg: 1.125rem;
+  --iui-font-size-xl: 1.25rem;
+
+  // Z-index scale
+  --iui-z-dropdown: 1000;
+  --iui-z-modal: 9000;
+  --iui-z-overlay: 9998;
+  --iui-z-calendar: 9999;
+}

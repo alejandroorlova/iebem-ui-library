@@ -1,0 +1,40 @@
+{
+  "name": "@iebem/ui-components",
+  "version": "1.0.0",
+  "description": "A comprehensive Angular UI component library with modern design and accessibility features",
+  "author": "IEBEM Development Team",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "ui-components",
+    "component-library",
+    "iebem",
+    "design-system",
+    "typescript"
+  ],
+  "homepage": "https://github.com/alejandroorlova/iebem-ui-library#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alejandroorlova/iebem-ui-library.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "bugs": {
+    "url": "https://github.com/alejandroorlova/iebem-ui-library/issues"
+  },
+  "peerDependencies": {
+    "@angular/common": "^20.2.0",
+    "@angular/core": "^20.2.0",
+    "@angular/forms": "^20.2.0",
+    "@angular/cdk": "^20.2.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.19.1",
+    "npm": ">=10.0.0"
+  }
+}
