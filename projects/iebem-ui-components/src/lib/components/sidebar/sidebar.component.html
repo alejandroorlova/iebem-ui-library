@@ -1,0 +1,303 @@
+<!-- Sidebar Container -->
+<div
+  class="sidebar-container"
+  [class.sidebar-open]="isOpen" 
+  [class.sidebar-collapsed]="isCollapsed"
+  [class.sidebar-desktop]="isDesktop"
+  [attr.data-open]="isOpen"
+  [attr.data-desktop]="isDesktop"
+>
+  
+  <!-- Logo Header -->
+  <div 
+    class="sidebar-header"
+    [class.sidebar-header-collapsed]="isCollapsed"
+    (click)="handleLogoClick()"
+  >
+    <div class="sidebar-logo">
+      <!-- Logo Icon -->
+      <div 
+        class="sidebar-logo-icon"
+        [class.sidebar-logo-icon-collapsed]="isCollapsed"
+      >
+        <!-- Logo Image o Icon -->
+        <img 
+          *ngIf="logoConfig.image" 
+          [src]="logoConfig.image" 
+          [alt]="logoConfig.title"
+          class="sidebar-logo-image"
+          [class.sidebar-logo-image-collapsed]="isCollapsed"
+        />
+        <i 
+          *ngIf="!logoConfig.image && logoConfig.icon"
+          [class]="'fas fa-' + logoConfig.icon + ' sidebar-logo-fa-icon'"
+          [class.sidebar-logo-fa-icon-collapsed]="isCollapsed"
+        ></i>
+      </div>
+      
+      <!-- Logo Text -->
+      <div 
+        class="sidebar-logo-text"
+        [class.sidebar-logo-text-hidden]="isCollapsed"
+      >
+        <h1 class="sidebar-logo-title">
+          {{ logoConfig.title }}
+        </h1>
+        <p *ngIf="logoConfig.subtitle" class="sidebar-logo-subtitle">
+          {{ logoConfig.subtitle }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Collapse Button -->
+    <button
+      *ngIf="config.collapsible && !isCollapsed && isDesktop"
+      type="button"
+      class="sidebar-collapse-btn"
+      (click)="toggleCollapse(); $event.stopPropagation()"
+      aria-label="Colapsar sidebar"
+    >
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    
+    <!-- Close Button for Mobile -->
+    <button
+      *ngIf="!isDesktop"
+      type="button"
+      class="sidebar-close-btn"
+      (click)="closeSidebar(); $event.stopPropagation()"
+      aria-label="Cerrar sidebar"
+    >
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Expand Button (when collapsed) -->
+  <div *ngIf="config.collapsible && isCollapsed && isDesktop" 
+       class="sidebar-expand-section">
+    <button
+      type="button"
+      class="sidebar-expand-btn"
+      (click)="toggleCollapse()"
+      aria-label="Expandir sidebar"
+    >
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <nav 
+    class="sidebar-nav"
+    [class.sidebar-nav-collapsed]="isCollapsed"
+    role="navigation"
+    aria-label="Menu principal"
+  >
+    <div class="sidebar-nav-content">
+      <ng-container *ngFor="let item of config.items; trackBy: trackByItemId">
+        <!-- Mostrar solo si es visible -->
+        <ng-container *ngIf="isItemVisible(item)">
+          <!-- Divider -->
+          <div *ngIf="item.divider" class="sidebar-divider"></div>
+          
+          <!-- Menu Item -->
+          <div *ngIf="!item.divider" class="sidebar-item">
+            <!-- Parent Item -->
+            <div 
+              class="sidebar-item-container"
+              [class.sidebar-item-disabled]="item.disabled"
+            >
+              
+              <!-- Link (if has route and no children) -->
+              <a 
+                *ngIf="item.route && !hasChildren(item)" 
+                [routerLink]="item.route" 
+                routerLinkActive="sidebar-item-active"
+                [routerLinkActiveOptions]="{ exact: false }"
+                class="sidebar-link"
+                [class.sidebar-link-collapsed]="isCollapsed"
+                [title]="getTooltipText(item)"
+                [class.sidebar-item-disabled-link]="item.disabled"
+                [attr.aria-label]="item.label"
+                [target]="item.target || '_self'"
+              >
+                <div 
+                  class="sidebar-link-icon"
+                  [class.sidebar-link-icon-collapsed]="isCollapsed"
+                >
+                  <i [class]="'fas fa-' + item.icon" [attr.aria-hidden]="true"></i>
+                </div>
+                
+                <span 
+                  class="sidebar-link-text" 
+                  [class.sidebar-link-text-hidden]="isCollapsed"
+                >
+                  {{ item.label }}
+                </span>
+                
+                <span 
+                  *ngIf="item.badge && !isCollapsed" 
+                  class="sidebar-badge"
+                  [attr.aria-label]="'Badge: ' + item.badge"
+                >
+                  {{ item.badge }}
+                </span>
+              </a>
+
+              <!-- Button (if has children or onClick) -->
+              <button 
+                *ngIf="!item.route || hasChildren(item)"
+                type="button"
+                class="sidebar-button"
+                [class.sidebar-button-collapsed]="isCollapsed"
+                [class.sidebar-button-active]="isItemActive(item)"
+                [disabled]="item.disabled"
+                [title]="getTooltipText(item)"
+                [attr.aria-label]="item.label"
+                [attr.aria-expanded]="hasChildren(item) ? isExpanded(item.id) : null"
+                [attr.aria-controls]="hasChildren(item) ? 'submenu-' + item.id : null"
+                (click)="handleItemClick(item)"
+              >
+                <div 
+                  class="sidebar-button-icon"
+                  [class.sidebar-button-icon-collapsed]="isCollapsed"
+                  [class.sidebar-button-icon-active]="isItemActive(item)"
+                >
+                  <i [class]="'fas fa-' + item.icon" [attr.aria-hidden]="true"></i>
+                </div>
+                
+                <span 
+                  class="sidebar-button-text" 
+                  [class.sidebar-button-text-hidden]="isCollapsed"
+                >
+                  {{ item.label }}
+                </span>
+                
+                <span 
+                  *ngIf="item.badge && !isCollapsed" 
+                  class="sidebar-badge"
+                  [attr.aria-label]="'Badge: ' + item.badge"
+                >
+                  {{ item.badge }}
+                </span>
+                
+                <!-- Expand/Collapse Icon -->
+                <i 
+                  *ngIf="hasChildren(item) && !isCollapsed"
+                  class="sidebar-expand-icon"
+                  [class.sidebar-expand-icon-rotated]="isExpanded(item.id)"
+                  [attr.aria-hidden]="true"
+                ></i>
+              </button>
+
+              <!-- Active Indicator -->
+              <div 
+                *ngIf="isItemActive(item)" 
+                class="sidebar-active-indicator"
+                aria-hidden="true"
+              ></div>
+            </div>
+
+            <!-- Children (Submenu) -->
+            <div 
+              *ngIf="hasChildren(item) && (!isCollapsed || !isDesktop)" 
+              class="sidebar-submenu"
+              [class.sidebar-submenu-expanded]="isExpanded(item.id)"
+              [id]="'submenu-' + item.id"
+              role="menu"
+              [attr.aria-labelledby]="item.id + '-button'"
+            >
+              <div class="sidebar-submenu-content">
+                <ng-container *ngFor="let child of item.children; trackBy: trackByItemId">
+                  <div *ngIf="isItemVisible(child)" class="sidebar-subitem">
+                    <a 
+                      *ngIf="child.route" 
+                      [routerLink]="child.route" 
+                      routerLinkActive="sidebar-subitem-active"
+                      [routerLinkActiveOptions]="{ exact: false }"
+                      class="sidebar-sublink"
+                      [class.sidebar-subitem-disabled]="child.disabled"
+                      [title]="child.tooltip || child.label"
+                      [attr.aria-label]="child.label"
+                      [target]="child.target || '_self'"
+                      role="menuitem"
+                    >
+                      <i [class]="'fas fa-' + child.icon + ' sidebar-sublink-icon'" [attr.aria-hidden]="true"></i>
+                      <span class="sidebar-sublink-text">{{ child.label }}</span>
+                      <span 
+                        *ngIf="child.badge" 
+                        class="sidebar-subbadge"
+                        [attr.aria-label]="'Badge: ' + child.badge"
+                      >
+                        {{ child.badge }}
+                      </span>
+                    </a>
+
+                    <button 
+                      *ngIf="!child.route"
+                      type="button"
+                      class="sidebar-subbutton"
+                      [disabled]="child.disabled"
+                      [title]="child.tooltip || child.label"
+                      [attr.aria-label]="child.label"
+                      (click)="handleItemClick(child)"
+                      role="menuitem"
+                    >
+                      <i [class]="'fas fa-' + child.icon + ' sidebar-sublink-icon'" [attr.aria-hidden]="true"></i>
+                      <span class="sidebar-sublink-text">{{ child.label }}</span>
+                      <span 
+                        *ngIf="child.badge" 
+                        class="sidebar-subbadge"
+                        [attr.aria-label]="'Badge: ' + child.badge"
+                      >
+                        {{ child.badge }}
+                      </span>
+                    </button>
+
+                    <!-- Active Indicator for submenu -->
+                    <div 
+                      *ngIf="isItemActive(child)" 
+                      class="sidebar-subitem-active-indicator"
+                      aria-hidden="true"
+                    ></div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <div 
+    class="sidebar-footer"
+    [class.sidebar-footer-collapsed]="isCollapsed"
+  >
+    <div class="sidebar-footer-content" [class.sidebar-footer-content-collapsed]="isCollapsed">
+      <div *ngIf="!isCollapsed">
+        <p *ngIf="config.version" class="sidebar-version">
+          v{{ config.version }}
+        </p>
+        <p *ngIf="config.copyright" class="sidebar-copyright">
+          {{ config.copyright }}
+        </p>
+      </div>
+      <!-- Collapsed version indicator -->
+      <div 
+        *ngIf="isCollapsed && config.version" 
+        class="sidebar-version-indicator"
+        [title]="'v' + config.version"
+      ></div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay for mobile -->
+<div 
+  *ngIf="isOpen && !isDesktop" 
+  class="sidebar-overlay"
+  (click)="closeSidebar()"
+  (touchstart)="$event.preventDefault(); closeSidebar()"
+  aria-hidden="true"
+></div>

@@ -1,0 +1,171 @@
+<!-- Sección de Inputs con Máscaras -->
+<div class="inputs-section">
+  <div class="section-header">
+    <h1>Componentes Input con Máscaras</h1>
+    <p>Inputs del sistema IEBEM con máscaras específicas y validaciones.</p>
+  </div>
+
+  <div class="demo-grid">
+    <!-- Input de Texto Simple -->
+    <div class="demo-card">
+      <h3>Input de Texto</h3>
+      <p>Input básico para texto general.</p>
+      <div class="component-example">
+        <iui-input
+          label="Nombre completo"
+          [formControl]="nameControl"
+          placeholder="Ingresa tu nombre completo"
+          [required]="true"
+          [error]="nameControl.invalid && nameControl.touched ? getFieldError(nameControl, 'Nombre') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de Email -->
+    <div class="demo-card">
+      <h3>Input de Email</h3>
+      <p>Input con validación de formato de correo electrónico.</p>
+      <div class="component-example">
+        <iui-input
+          label="Correo electrónico"
+          type="email"
+          [formControl]="emailControl"
+          placeholder="ejemplo@correo.com"
+          [required]="true"
+          [error]="emailControl.invalid && emailControl.touched ? getFieldError(emailControl, 'Email') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de Teléfono con Máscara -->
+    <div class="demo-card">
+      <h3>Input de Teléfono</h3>
+      <p>Input con máscara para números telefónicos mexicanos.</p>
+      <div class="component-example">
+        <iui-input
+          label="Teléfono"
+          type="tel"
+          [formControl]="phoneControl"
+          placeholder="(55) 1234-5678"
+          mask="(00) 0000-0000"
+          [required]="true"
+          [error]="phoneControl.invalid && phoneControl.touched ? getFieldError(phoneControl, 'Teléfono') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de RFC con Máscara -->
+    <div class="demo-card">
+      <h3>Input de RFC</h3>
+      <p>Input con máscara para RFC mexicano.</p>
+      <div class="component-example">
+        <iui-input
+          label="RFC"
+          [formControl]="rfcControl"
+          placeholder="ABCD123456XXX"
+          mask="AAAA000000AAA"
+          [required]="true"
+          [error]="rfcControl.invalid && rfcControl.touched ? getFieldError(rfcControl, 'RFC') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de CURP con Máscara -->
+    <div class="demo-card">
+      <h3>Input de CURP</h3>
+      <p>Input con máscara para CURP mexicana.</p>
+      <div class="component-example">
+        <iui-input
+          label="CURP"
+          [formControl]="curpControl"
+          placeholder="ABCD123456HDFXYZ09"
+          mask="AAAA000000AAAAAA00"
+          [required]="true"
+          [error]="curpControl.invalid && curpControl.touched ? getFieldError(curpControl, 'CURP') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de Número con Separadores -->
+    <div class="demo-card">
+      <h3>Input de Salario</h3>
+      <p>Input numérico con separadores de miles.</p>
+      <div class="component-example">
+        <iui-input
+          label="Salario mensual"
+          type="number"
+          [formControl]="salaryControl"
+          placeholder="$15,000.00"
+          mask="separator.2"
+          prefix="$"
+          [required]="true"
+          [error]="salaryControl.invalid && salaryControl.touched ? getFieldError(salaryControl, 'Salario') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de Código Postal -->
+    <div class="demo-card">
+      <h3>Input de Código Postal</h3>
+      <p>Input con máscara para código postal mexicano.</p>
+      <div class="component-example">
+        <iui-input
+          label="Código Postal"
+          [formControl]="zipCodeControl"
+          placeholder="12345"
+          mask="00000"
+          [required]="true"
+          [error]="zipCodeControl.invalid && zipCodeControl.touched ? getFieldError(zipCodeControl, 'Código Postal') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de Número de Empleado -->
+    <div class="demo-card">
+      <h3>Input de Número de Empleado</h3>
+      <p>Input con máscara para número de empleado IEBEM.</p>
+      <div class="component-example">
+        <iui-input
+          label="Número de Empleado"
+          [formControl]="employeeNumberControl"
+          placeholder="EMP-2024-0001"
+          mask="AAA-0000-0000"
+          [required]="true"
+          [error]="employeeNumberControl.invalid && employeeNumberControl.touched ? getFieldError(employeeNumberControl, 'Número de Empleado') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Input de Contraseña -->
+    <div class="demo-card">
+      <h3>Input de Contraseña</h3>
+      <p>Input con validación de contraseña segura.</p>
+      <div class="component-example">
+        <iui-input
+          label="Contraseña"
+          type="password"
+          [formControl]="passwordControl"
+          placeholder="••••••••"
+          [required]="true"
+          [error]="passwordControl.invalid && passwordControl.touched ? getFieldError(passwordControl, 'Contraseña') : ''">
+        </iui-input>
+      </div>
+    </div>
+
+    <!-- Textarea -->
+    <div class="demo-card">
+      <h3>Textarea</h3>
+      <p>Área de texto para comentarios largos.</p>
+      <div class="component-example">
+        <iui-input
+          label="Comentarios"
+          type="textarea"
+          [formControl]="commentsControl"
+          placeholder="Escribe tus comentarios aquí..."
+          rows="4"
+          [error]="commentsControl.invalid && commentsControl.touched ? getFieldError(commentsControl, 'Comentarios') : ''">
+        </iui-input>
+      </div>
+    </div>
+  </div>
+</div>

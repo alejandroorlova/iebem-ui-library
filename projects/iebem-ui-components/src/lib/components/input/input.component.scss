@@ -5,3 +5,62 @@
   // Component-specific styles if needed
   // Most styling is handled via Tailwind classes in the template
 }
+
+// Custom error state styles using IEBEM design tokens
+.iui-input-error {
+  border-color: var(--iui-color-danger, #EF4444) !important;
+  background-color: var(--iui-color-danger-light, #FEF2F2) !important;
+  
+  &:focus {
+    border-color: var(--iui-color-danger, #EF4444) !important;
+    box-shadow: 0 0 0 1px var(--iui-color-danger, #EF4444) !important;
+  }
+  
+  &:hover {
+    border-color: var(--iui-color-danger-dark, #B91C1C) !important;
+  }
+}
+
+// Success state styles
+.iui-input-success {
+  border-color: var(--iui-color-success, #10B981) !important;
+  background-color: var(--iui-color-success-light, #D1FAE5) !important;
+  
+  &:focus {
+    border-color: var(--iui-color-success, #10B981) !important;
+    box-shadow: 0 0 0 1px var(--iui-color-success, #10B981) !important;
+  }
+}
+
+// Primary focus state using IEBEM colors
+.iui-input-primary {
+  &:focus {
+    border-color: var(--iui-color-primary, #70795b) !important;
+    box-shadow: 0 0 0 1px var(--iui-color-primary, #70795b) !important;
+  }
+  
+  &:hover {
+    border-color: var(--iui-color-secondary, #b29a7e) !important;
+  }
+}
+
+// Password toggle button - ensure no background
+.iui-input button[type="button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  
+  &:focus {
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  &:hover {
+    background: transparent !important;
+  }
+  
+  &:active {
+    background: transparent !important;
+  }
+}
